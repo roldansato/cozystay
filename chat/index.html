@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cozy Stay | Ask about condo management</title>
+<meta name="description" content="Ask about condo management with Cozy Stay in Cebu and Davao: fees, contract, payouts, or request a free call.">
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--blush:#FAF6F5;--sage:#6A7D59;--deep:#53643F;--ink:#3F4A3A;--olive:#8C8265;--line:#E2DACF;--soft:#EDF0E6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--sage);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #C9A25B;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{max-width:1080px;margin:auto;padding:28px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:36px;align-items:start}
+.chat{background:var(--blush);border-radius:18px;height:min(760px,calc(100vh - 56px));min-height:520px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 36px #2b361f55}
+.top{display:flex;align-items:center;gap:14px;padding:10px 18px;background:#f6f2e9;border-bottom:1px solid var(--line)}
+.top img{width:68px;height:55px;object-fit:contain}
+.top h1{font-size:25px;color:var(--deep)}.top p{margin:2px 0 0;font-size:14px}
+.top button{margin-left:auto;flex:none;min-height:44px;padding:0 12px;border:0;background:none;color:var(--deep);font-weight:700;font-size:14px}
+#log{flex:1;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.m{max-width:84%;padding:11px 15px;border-radius:16px;white-space:pre-line;overflow-wrap:anywhere}
+.b{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.u{align-self:flex-end;background:var(--deep);color:#fff;border-bottom-right-radius:5px}
+.card{align-self:stretch;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h2{font-size:23px;color:var(--deep);margin-bottom:10px}
+.card label{display:block;font-weight:700;font-size:14px;margin-top:11px}
+.card input,.card select{width:100%;min-height:46px;margin-top:4px;padding:8px 12px;border:1px solid #BDB49F;border-radius:10px;background:#fff;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.go{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:24px;background:var(--deep);color:#fff;font-weight:700}
+#when[hidden]{display:none}.go:disabled{opacity:.6}
+.fine{font-size:14px;margin:12px 0 0}.err{color:#9A2F1B;font-weight:700;font-size:14px;margin:10px 0 0}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 16px}dt{font-weight:700}dd{margin:0;overflow-wrap:anywhere}
+.wa{display:inline-flex;align-items:center;min-height:44px;color:var(--deep);font-weight:700}
+#chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 18px 12px}
+#chips button{min-height:44px;padding:6px 16px;border:1.5px solid var(--sage);border-radius:22px;background:#fff;color:var(--deep);font-weight:700;font-size:15px}
+#chips button:hover{background:var(--soft)}
+#f{display:flex;gap:8px;padding:12px 14px;background:#fff;border-top:1px solid var(--line)}
+#say{flex:1;min-height:46px;border:1px solid #BDB49F;border-radius:23px;padding:8px 16px;font-size:16px;background:var(--blush)}
+#f button{min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--deep);color:#fff;font-weight:700}
+main{grid-template-columns:minmax(0,680px);justify-content:center}#x{margin-left:0}#x[hidden]{display:none}@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);padding:0}.chat{border-radius:0;min-height:0;height:100vh;height:100dvh;box-shadow:none}aside{padding:20px 18px 0}}
+@media(max-width:420px){.top{gap:10px;padding-inline:12px}.top img{width:48px}.top h1{font-size:20px;white-space:nowrap}.top button{padding:0 8px}.m{max-width:90%}}
+</style>
+<main>
+<section class="chat" aria-label="Chat">
+ <div class="top"><img src="../logo.png" alt="Cozy Stay"><div><h1>For unit owners</h1><p>Automated assistant</p></div><button id="again" type="button">Restart</button><button id="x" type="button" aria-label="Close chat" hidden>Close</button></div>
+ <div id="log" role="log" aria-live="polite"></div>
+ <div id="chips"></div>
+ <form id="f"><input id="say" autocomplete="off" maxlength="400" aria-label="Type your message" placeholder="Type your message"><button>Send</button></form>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i), LIVE=location.hostname==='roldansato.github.io';
+/* ---------- Approved answers. Edit the wording here. ---------- */
+const FEE='Our standard management fee is 15% of each booking\'s payout, after platform fees. The final rate is agreed with you before you sign.';
+const COSTS='There\'s a one-time ₱5,000 sign-up fee, which covers the photo shoot.\n\nCleaning is ₱400 for a studio, ₱600 for a one-bedroom and ₱850 for a two-bedroom, each time. Laundry, utilities, association dues, repairs and regular maintenance, such as aircon cleaning, are paid by the owner. Each one is on your statement with its receipt.';
+const HAND='This is best answered by Roldan himself. Leave your name and number and he can contact you, or message him on WhatsApp.';
+/* first = answered alone, before anything else. hand = opens the contact form. */
+const FIRST=[
+ {id:'real',re:/real (person|human)|are you (an? )?(human|person|robot|bot|ai|roldan)|talking to (an? )?(human|person|robot|bot|ai|roldan)|chat ?bot|\b(tao|tawo) (ba|ka)/,a:'No, I\'m an automated assistant. I can arrange for Roldan to speak with you personally.'},
+ {id:'private',re:/door code|wi-?fi (password|code)|other owners?'?s?\b|(owner|guest)'?s? (name|number|contact)/,a:'I can\'t share details about other owners, guests or units. If you already work with us, please message Roldan directly.'},
+ {id:'urgent',re:/complain|dispute|urgent|emergency|\bsue\b|not happy|unhappy|angry|(want|need|give).*refund/,a:'I\'m sorry to hear that. '+HAND,hand:1},
+ {id:'existing',re:/my (soa|statement|payout|remittance)\b|(cancel|end|terminate) my (agreement|contract)|(already|currently) (work|signed|with) .*(you|cozy)|i'?m (an )?existing owner/,a:HAND,hand:1},
+ {id:'haggle',re:/discount|negotia|cheaper|lower (the |your )?(fee|rate|commission|price|percent)|(fee|rate|commission).*(lower|less)|\b([1-9]|1[0-4]) ?(%|percent)|tawad|hangyo/,a:'Our standard fee is 15%, and I can\'t agree to a different rate. That\'s best discussed with Roldan. Leave your name and number and he can contact you.',hand:1},
+ {id:'human',re:/(talk|speak|chat) (to|with) (roldan|someone|a person|a human|the owner)|(call|contact) me|human please|real agent/,a:'Of course. Leave your details below, or message Roldan on WhatsApp.',hand:1},
+ {id:'several',re:/\b(two|three|four|five|six|seven|eight|nine|ten|several|multiple|[2-9]|1\d) (condo |airbnb )?(units|condos|properties)\b/,a:'Thank you, that\'s good to know. For several units, it\'s best to speak with Roldan directly. Leave your details and he can contact you.',hand:1}
+];
+const INFO=[
+ {id:'earn',re:/\bearn|income|guarantee|profit|occupancy|\broi\b|kiki?ta|how much (can|will|would|could) (i|my)|make money|nightly rate/,a:'I can\'t promise an income. It depends on the unit, the building and the season. Roldan can go through a realistic estimate with you.'},
+ {id:'style',re:/styl|makeover|decorat|interior|renovat|design/,a:'Styling is free. Any items, delivery or installation are paid by the owner, and nothing is bought without your written approval.\n\nA full makeover is ₱20,000, only if you ask for one.'},
+ {id:'fee',re:/commission|management fee|your (fees?|rates?|charges?|percentage)|do you charge$|(you|cozy stay) charge(?! for)|every fee|all (your |the )?fees|percentage|how much is it\b/,a:FEE},
+ {id:'refund',re:/refund/,a:'Whether the sign-up fee can be refunded depends on whether the photo shoot has been done. Roldan can go through the terms with you.'},
+ {id:'costs',re:/other (cost|fee|charge|expense)|(cost|fee|charge|expense)s? (is|are) there|hidden|sign-?up|joining fee|cleaning|laundry|expenses?|who pays|photo ?shoot|all (your |the )?(fees|costs|charges)|every fee/,a:COSTS},
+ {id:'term',re:/contract|agreement|minimum (term|stay with)|lock.?in|cancel|terminate|end early|how long (is|do i|must)|tie[sd]? me/,a:'The minimum term is one year, then month to month. Roldan will explain how ending it early works, and it\'s all written in the agreement.'},
+ {id:'paid',re:/get paid|pay ?out|pay me|paid to me|remit|receive (my|the) (money|share|payment)|when .*\b(money|payment|paid)|statement|\bsoa\b|sahod|bayad/,a:'You\'re paid by the 15th of the following month, with a statement for your unit.'},
+ {id:'own',re:/(use|stay (in|at)|visit|block) (my|the) (own )?(unit|condo|place|dates)|i (still )?(use|stay)|own use|personal use|family (use|stay)/,a:'Yes, you can still use your unit. We charge no management fee on owner stays, though the cleaning afterwards is normally charged. Tell us your dates and we block them on every platform.'},
+ {id:'damage',re:/damage|break|broke|destroy|steal|stolen|party|parties|insur/,a:'We report damage within 24 hours with photos, and any amount recovered goes to you. Roldan can explain the details.'},
+ {id:'repair',re:/repair|maintenance|fix|aircon|air ?con|approve|approval/,a:'Repairs above ₱3,000 need your approval. Urgent ones are reported to you the same day.'},
+ {id:'rules',re:/(building|condo|pmo|admin|hoa).*(allow|rule|permit|permission|policy|ban)|allow.*(airbnb|short)|is (it|airbnb) (legal|allowed)/,a:'Rules differ by building, so that needs to be checked with your building\'s management before we list.'},
+ {id:'long',re:/long.?term|monthly|weekly|lease|tenant/,a:'Weekly and monthly stays are possible. If you prefer a fixed monthly income, Roldan can talk with you about leasing your unit under a separate agreement.'},
+ {id:'tax',re:/\btax|\bbir\b|legal advice|business permit|lawyer/,a:'I can\'t give tax or legal advice. An accountant or lawyer can guide you on that.'},
+ {id:'audit',re:/already (listed|on airbnb|have (a |an )?(listing|airbnb))|existing listing|audit|few bookings|no bookings|slow/,a:'Yes, we can help. We can start with a free assessment of your unit and listing, and you can decide from there.'},
+ {id:'where',re:/(where|which|what) .*(list|platform|site|advertis)|booking\.com|agoda/,a:'We list on Airbnb, Booking.com and Agoda, and we also take direct bookings.'},
+ {id:'exp',re:/how long have you|experience|how many (units|condos|properties)|who (are you|is roldan|is cozy|runs)|about cozy|trust|legit|scam|reviews?|superhost/,a:'Roldan has been an Airbnb Verified Host since December 2022, and Cozy Stay manages condo units in Cebu and Davao.'},
+ {id:'area',re:/(which|what|where).*(area|cit(y|ies)|location)|do you (cover|manage|handle|work).*(in|at)\b|where are you/,a:'We manage condo units in Cebu City and Davao City. We don\'t cover Mactan or Lapu-Lapu at the moment. For other areas, please ask Roldan.'},
+ {id:'svc',re:/what do you (do|handle|offer|include)|services?|what('?s| is) included|how (does|do) (it|this|you) work|what will you do/,a:'We look after the unit for you: listing and pricing, guest messages, cleaning, and repairs. You receive a monthly statement showing bookings and expenses.'}
+];
+const WEAK=[{id:'fee',re:/\bfees?\b|charge|price|pricing|cost|how much|magkano|tag ?pila|\bpila\b|\brates?\b/,a:FEE+' '+COSTS}];
+const STEPS={
+ city:{q:'Which city is your unit in?',c:[['Cebu City',/cebu/],['Davao City',/davao/],['Mactan or Lapu-Lapu',/mactan|lapu/],['Somewhere else',/else|other/]]},
+ building:{q:'Which building is it in?'},
+ type:{q:'Is it a studio, one-bedroom or two-bedroom?',c:[['Studio',/studio/],['One-bedroom',/\b(1|one|isa)[ -]?(br|bed)/],['Two-bedroom',/\b(2|two)[ -]?(br|bed)/],['Bigger',/\b(3|three|4|four)[ -]?(br|bed)|bigger|penthouse|house/]]},
+ furnished:{q:'Is it already furnished?',c:[['Partly',/part|semi|some/],['Not yet',/\bno\b|not|bare|unfurnished|wala|dili/],['Yes, fully',/yes|full|furnished|oo\b/]]},
+ use:{q:'How is it being used now?',c:[['Empty',/empty|vacant|nothing|unused/],['Listed on Airbnb or similar',/airbnb|list|booking|agoda/],['Rented long term',/rent|tenant|lease/],['I use it myself',/myself|i (live|stay|use)|own use/]]},
+ help:{q:'What would you most like help with?',c:[['Everything'],['Getting more bookings'],['Guest messages'],['Cleaning and upkeep']]}
+};
+const ORDER=Object.keys(STEPS), MENU=['Fees','How much will I earn?','Contract length','When do I get paid?','Request a free call'];
+const START=['I own a condo unit','I\'m looking for a stay','I\'m an agent'];
+let S;
+const fresh=()=>({step:'start',d:{},miss:0,log:[],chips:[],asked:[]});
+const bot=t=>S.log.push({w:'b',t}), chips=c=>S.chips=c;
+const norm=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
+const isQ=t=>/\?|^(what|how|when|where|which|who|why|can|could|do|does|is|are|will|would|if|magkano|pila|tagpila|kailan|kanus)\b/.test(t);
+function match(t){
+ const f=FIRST.find(x=>x.re.test(t)); if(f) return [f];
+ let h=INFO.filter(x=>x.re.test(t));
+ if(!h.length) h=WEAK.filter(x=>x.re.test(t));
+ return h.slice(0,3);
+}
+function ask(){
+ const s=STEPS[S.step];
+ if(s){bot(s.q);chips(s.c?s.c.map(c=>c[0]):[])}
+ else if(S.step==='menu') chips(MENU);
+ else if(S.step==='start'){chips(START)}
+}
+function next(){
+ S.step=ORDER[ORDER.indexOf(S.step)+1]||'menu';
+ if(S.step==='menu'){bot('Thank you. We look after the unit for you: listing and pricing, guest messages, cleaning, and repairs. You receive a monthly statement showing bookings and expenses.\n\nWould you like to know about our fees, or would you prefer a free call with Roldan? It takes about 30 minutes, with no commitment.');chips(MENU)}
+ else ask();
+}
+function openForm(){ if(!S.log.some(m=>m.w==='form')) S.log.push({w:'form'}); chips(S.step==='menu'?MENU.slice(0,4):[]); }
+function reply(raw){
+ const t=norm(raw); if(!t) return;
+ S.log=S.log.filter(m=>m.w!=='form'); S.log.push({w:'u',t:raw.trim()});
+ const step=S.step, s=STEPS[step], q=isQ(t);
+ /* a tapped or typed answer to the current question */
+ if(s&&s.c&&!q){
+  const c=s.c.find(c=>norm(c[0])===t)||(!FIRST.some(x=>x.re.test(t))&&s.c.find(c=>c[1]&&c[1].test(t)));
+  if(c) return take(step,c[0]);
+ }
+ if(/lapu|mactan/.test(t)&&step!=='building'){S.d.city='Mactan or Lapu-Lapu';return far()}
+ if(/request a free call|(book|schedule|set|request|arrange|want|have|like).*\b(call|meeting|appointment|assessment)\b|discovery call/.test(t)){
+  bot('I\'d be glad to arrange that. Share your details and a preferred time, and Roldan will confirm it with you.');S.miss=0;S.call=1;if(S.f)S.f.how='call';return openForm()}
+ if(step==='start'||step==='menu'){
+  if(/looking for a (stay|room|place|unit)|book (a|your) (room|unit|stay|condo)|need a room|available (on|this|for|tonight)|check.?in|\bpax\b|staycation/.test(t)){
+   bot('This chat is for unit owners. For stays, please message Cozy Stay with your dates and guest count.');chips(START);S.step='start';return}
+  if(/\b(agent|broker|realtor)\b/.test(t)){
+   bot('We work with owners directly on management. Roldan can tell you about our referral program for bookings. Leave your name and number and he can contact you.');S.d.note='Agent or broker';return openForm()}
+ }
+ const hits=match(t);
+ const own=step==='start'&&/\b(i|we)('ve| have| own|'m the owner| am the owner)|my (condo|unit)|unit owner|condo owner/.test(t);
+ if(hits.length&&(q||step==='start'||step==='menu'||!s||(s.c&&!own))&&!(own&&!q&&!hits[0].hand&&hits[0].id!=='audit')){
+  S.miss=0;hits.forEach(h=>{bot(h.a);if(!S.asked.includes(h.id))S.asked.push(h.id)});
+  if(hits[0].hand){S.d.note=S.d.note||raw.trim();return openForm()}
+  if(own) return begin(t);
+  return ask();
+ }
+ if(own){return begin(t)}
+ if(step==='building'&&!q) return take(step,raw.trim());
+ if(step==='help'&&!q) return take(step,raw.trim());
+ if(/^(hi|hello|hey|good (morning|afternoon|evening)|kumusta|maayong)/.test(t)){bot('Hello! Do you own a condo unit you\'d like us to look after?');chips(START);if(s)ask();return}
+ if(/thank|salamat|\bbye\b|^(ok|okay|no|none|nothing)\b/.test(t)){bot('Thank you for thinking of Cozy Stay. Have a good day.');chips(step==='menu'?MENU:START);return}
+ S.miss++; S.d.open=(S.d.open||[]).concat(raw.trim()).slice(-5);
+ if(S.miss>=2){S.miss=0;bot(HAND);return openForm()}
+ bot('I don\'t want to give you the wrong answer, so I\'ll note that question for Roldan. Is there anything else I can help with?'); ask();
+}
+function begin(t){
+ S.step='city';S.miss=0;
+ const c=STEPS.city.c.find(c=>c[1].test(t)), ty=STEPS.type.c.find(c=>c[1].test(t));
+ if(ty) S.d.type=ty[0];
+ bot('Thank you. A few short questions about your unit.');
+ if(c) take('city',c[0]); else ask();
+}
+function far(){bot('Thank you for telling me. We don\'t manage units in that area at the moment, because we want to be close enough to look after each one properly.\n\nThank you for thinking of Cozy Stay.');S.step='start';chips(START)}
+function take(k,v){
+ S.d[k]=v;S.miss=0;
+ if(v==='Mactan or Lapu-Lapu') return far();
+ if(k==='city'&&v==='Somewhere else') bot('We manage units in Cebu City and Davao City. I\'ll note your area, and Roldan can tell you whether we can help.');
+ S.step=k; next();
+ if(S.step==='type'&&S.d.type){S.log.pop();next()}
+}
+/* ---------- Drawing ---------- */
+const el=(n,c,t)=>{const e=document.createElement(n);if(c)e.className=c;if(t!=null)e.textContent=t;return e};
+const wa=()=>{const a=el('a','wa','Message Roldan on WhatsApp');a.href='https://wa.me/639497916232';a.target='_blank';a.rel='noopener';return a};
+const GP='https://script.google.com/macros/s/AKfycbyEyEwM4aLgp5LuGw3h-OUSqAh2uAml0QREJkSP6k4qzVu0qkcbz_ZRJEHbe6XfxJrK/exec';
+const TIMES=['09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00'];
+let taken=new Set();
+if(LIVE)fetch(GP+'?ownslots=1').then(r=>r.json()).then(d=>{taken=new Set(d.taken||[]);const x=$('dt');if(x)x.dispatchEvent(new Event('input'))}).catch(()=>{});
+const z=x=>String(x).padStart(2,'0'), iso=d=>d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const nice=t=>{const h=+t.slice(0,2);return (h%12||12)+':00 '+(h<12?'AM':'PM')};
+const niceDay=v=>new Date(v+'T00:00').toLocaleDateString('en-PH',{weekday:'long',month:'long',day:'numeric'});
+const MAP={'Somewhere else':'Other','One-bedroom':'1 bedroom','Two-bedroom':'2 bedrooms','Bigger':'3+ bedrooms','Yes, fully':'Fully furnished','Partly':'Partly furnished','Not yet':'Bare','Empty':'Vacant','Listed on Airbnb or similar':'Already on Airbnb','Rented long term':'Rented long-term','I use it myself':'Own use'};
+const mp=v=>MAP[v]||v||'';
+function form(){
+ const f=el('form','card');f.noValidate=true;
+ f.innerHTML='<h2>Contact details</h2><label for="n">Full name</label><input id="n" autocomplete="name"><div class="two"><div><label for="p">Mobile number</label><input id="p" type="tel" autocomplete="tel"></div><div><label for="e">Email (optional)</label><input id="e" type="email" autocomplete="email"></div></div><label for="how">How should Roldan reach you?</label><select id="how"><option value="call">Call me at a time I choose</option><option value="">Just message me first</option></select><div class="two" id="when"><div><label for="dt">Day</label><input id="dt" type="date"></div><div><label for="tm">Time</label><select id="tm"></select></div></div><p class="fine">Calls are Monday to Saturday, 9 AM to 5 PM, Philippine time. We only use your details to contact you about your unit.</p><p class="err" role="alert" hidden></p><button class="go">Send request</button>';
+ const q=i=>f.querySelector('#'+i),g=i=>q(i).value.trim(),D=S.f||{};
+ q('dt').min=plus(1);q('dt').max=plus(45);
+ const times=()=>{const v=q('dt').value,k=q('tm').value||D.tm;q('tm').replaceChildren(...TIMES.filter(t=>!taken.has(v+' '+t)).map(t=>{const o=el('option','',nice(t));o.value=t;return o}));if([...q('tm').options].some(o=>o.value===k))q('tm').value=k};
+ q('how').value=D.how!=null?D.how:S.call?'call':'';
+ ['n','p','e','dt'].forEach(i=>{if(D[i])q(i).value=D[i]});times();
+ const vis=()=>{q('when').hidden=!q('how').value};vis();
+ q('dt').addEventListener('input',times);q('how').addEventListener('input',vis);
+ ['n','p','e','how','dt','tm'].forEach(i=>q(i).addEventListener('input',()=>{S.f=S.f||{};S.f[i]=q(i).value}));
+ f.append(wa());
+ f.onsubmit=ev=>{ev.preventDefault();const er=f.querySelector('.err'),call=q('how').value,day=g('dt'),bt=f.querySelector('.go');
+  const say=(m,i)=>{er.textContent=m;er.hidden=false;if(i)q(i).focus()};
+  if(!g('n'))return say('Please add your name.','n');
+  if(g('p').replace(/\D/g,'').length<10)return say('Please enter your full mobile number.','p');
+  if(g('e')&&!/^\S+@\S+\.\S+$/.test(g('e')))return say('Please check the email address.','e');
+  if(call){
+   if(!day)return say('Please pick a day, or choose "Just message me first".','dt');
+   if(day<q('dt').min||day>q('dt').max)return say('Please pick a day from tomorrow up to 45 days ahead.','dt');
+   if(new Date(day+'T00:00').getDay()===0)return say('Calls are Monday to Saturday. Please pick another day.','dt');
+   if(!g('tm'))return say('That day is full. Please pick another day.','dt');
+  }
+  er.hidden=true;
+  const d=S.d,when=call?niceDay(day)+' at '+nice(g('tm')):'',name=g('n');
+  const msg=['From the website owner chat.',d.city?'':'City not given.',d.help&&'Needs help with: '+d.help,d.note&&'Note: '+d.note,d.open&&'Unanswered: '+d.open.join(' / ')].filter(Boolean).join('\n');
+  const body={kind:'owner',site:1,name,mobile:g('p'),email:g('e'),city:mp(d.city)||'Other',bld:d.building||'',type:mp(d.type),furn:mp(d.furnished),use:mp(d.use),interest:'Owner chat (website)',appt:call,slot:call?day+' '+g('tm'):'',msg};
+  const rows=[['Name',name],['Mobile',g('p')],['Email',g('e')],['City',d.city],['Building',d.building],['Unit',d.type],['Furnished',d.furnished],['Used now',d.use],['Needs help with',d.help],['Call request',when],['Note',d.note],['Unanswered',(d.open||[]).join(' / ')]].filter(r=>r[1]);
+  const done=id=>{S.log=S.log.filter(m=>m.w!=='form');
+   bot('Thank you, '+name.split(' ')[0]+'. '+(call?'I\'ve noted '+when+' as your preferred schedule. Roldan will confirm it with you.':'Roldan will contact you within 1 to 2 days.')+(id?'\n\nYour reference is '+id+'.':''));
+   if(!LIVE)S.log.push({w:'sum',rows});S.f=null;S.d.note='';S.d.open=null;chips(MENU.slice(0,4));S.step='menu';draw();$('log').scrollTop=1e6};
+  if(!LIVE)return done();
+  bt.disabled=true;bt.textContent='Sending…';
+  fetch(GP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(r=>r.json()).then(r=>{
+   if(r&&r.ok){if(body.slot)taken.add(body.slot);done(r.id)}
+   else{bt.disabled=false;bt.textContent='Send request';say((r&&r.msg)||'That didn\'t go through. Please try again.')}
+  }).catch(()=>{bt.disabled=false;bt.textContent='Send request';say('I couldn\'t confirm that your request was sent. Please message Roldan on WhatsApp so it isn\'t missed.')});
+ };
+ return f;
+}
+function draw(){
+ const L=$('log');L.replaceChildren(...S.log.map(m=>{
+  if(m.w==='form')return form();
+  if(m.w==='sum'){const c=el('div','card');c.append(el('h2','','What Roldan would receive'));const d=el('dl');m.rows.forEach(r=>d.append(el('dt','',r[0]),el('dd','',r[1])));c.append(d,el('p','fine','Test only. This was not sent.'));return c}
+  return el('div','m '+m.w,m.t)}));
+ $('chips').replaceChildren(...S.chips.map(c=>{const b=el('button','',c);b.type='button';b.onclick=()=>send(c);return b}));
+ const lu=[...L.querySelectorAll('.u')].pop();L.scrollTop=lu?Math.max(0,lu.offsetTop-L.offsetTop-12):0;
+}
+const send=t=>{reply(t);draw()};
+function boot(old){
+ S=old&&old.log?old:fresh();
+ if(!S.log.length){bot('Hi, thank you for contacting Cozy Stay. I\'m an automated assistant, and I help Roldan with owner inquiries.\n\nDo you own a condo unit you\'d like us to look after, or are you looking for a place to stay?');chips(START)}
+ draw();
+}
+$('f').onsubmit=e=>{e.preventDefault();const v=$('say').value;$('say').value='';send(v)};
+$('again').onclick=()=>{S=null;boot()};
+boot();
+if(window.parent!==window){$('x').hidden=false;const shut=()=>parent.postMessage('cs-chat-close',location.origin);$('x').onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape')shut()})}
+}
+</script></body></html>

@@ -635,5 +635,20 @@ const links=[...document.querySelectorAll('#navlinks a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
 </script>
+<style>
+#csChat{position:fixed;right:20px;bottom:20px;z-index:40;box-shadow:0 8px 24px rgba(38,50,31,.28)}
+#csPanel{position:fixed;right:20px;bottom:20px;z-index:50;width:400px;height:min(680px,calc(100vh - 40px));border-radius:18px;overflow:hidden;background:#FAF6F5;box-shadow:0 18px 50px rgba(38,50,31,.38)}
+#csPanel[hidden]{display:none}#csPanel iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:600px){#csChat{right:14px;bottom:14px}#csPanel{inset:0;width:auto;height:auto;border-radius:0}}
+</style>
+<button class="btn" id="csChat" type="button" aria-expanded="false" aria-controls="csPanel">Ask a question</button>
+<div id="csPanel" role="dialog" aria-label="Chat with Cozy Stay" hidden></div>
+<script>
+(function(){var b=document.getElementById('csChat'),p=document.getElementById('csPanel');
+function open(){if(!p.firstChild){var f=document.createElement('iframe');f.title='Cozy Stay owner chat';f.src='chat/';p.appendChild(f)}p.hidden=false;b.hidden=true;b.style.display='none';b.setAttribute('aria-expanded','true')}
+function shut(){p.hidden=true;b.hidden=false;b.style.display='';b.setAttribute('aria-expanded','false');b.focus()}
+b.onclick=open;addEventListener('message',function(e){if(e.origin===location.origin&&e.data==='cs-chat-close')shut()});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)shut()});})();
+</script>
 </body>
 </html>
