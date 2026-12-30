@@ -275,10 +275,10 @@ footer img{filter:brightness(0) invert(1);opacity:.85;height:34px}
    <p class="intro">Cozy Stay handles the styling, listing, guests, cleaning and monthly reporting for condo owners. You follow it all from your own owner dashboard.</p>
    <div class="btns"><a class="btn" href="#book">Book a discovery call <span class="ar">&#8594;</span></a><a class="btn ghost" href="#apps">See the apps</a></div>
    <div class="facts">
-    <div><b>12</b><span>condo units under management</span></div>
+    <div><b>13</b><span>condo units under management</span></div>
     <div><b>2</b><span>cities, Cebu and Davao</span></div>
     <div><b>2022</b><span>Airbnb Verified Host since</span></div>
-    <div><b>3</b><span>booking channels</span></div>
+    <div><b>4</b><span>ways to be booked</span></div>
    </div>
   </div>
   <figure class="photo-stack" style="margin:0">
@@ -311,7 +311,7 @@ footer img{filter:brightness(0) invert(1);opacity:.85;height:34px}
    <div><i>01</i><h3>Unit styling and design</h3><p>A distinct look, so your unit stands out in search instead of blending in.</p></div>
    <div><i>02</i><h3>Listing optimization</h3><p>Titles, descriptions and photo order that show what makes your unit different.</p></div>
    <div><i>03</i><h3>Pricing strategy</h3><p>Weekday, weekend, weekly and monthly rates, reviewed regularly, with an agreed minimum.</p></div>
-   <div><i>04</i><h3>More ways to be booked</h3><p>Airbnb, Booking.com and direct bookings through our Facebook, Instagram and TikTok.</p></div>
+   <div><i>04</i><h3>More ways to be booked</h3><p>Airbnb, Booking.com, Agoda and direct bookings through our Facebook, Instagram and TikTok.</p></div>
    <div><i>05</i><h3>Guest experience</h3><p>Fast replies and clear arrival instructions that lead to better reviews.</p></div>
    <div><i>06</i><h3>Housekeeping you can see</h3><p>Every turnover follows a checklist in our Cleaner App, with photos of each area.</p></div>
    <div><i>07</i><h3>Cost control</h3><p>Every expense is logged against your unit with a receipt, so nothing is charged twice.</p></div>
@@ -379,7 +379,7 @@ footer img{filter:brightness(0) invert(1);opacity:.85;height:34px}
   </div>
   <div class="city">
    <figure><img src="p_sanremo.jpg" alt="Living and dining area at Sanremo Oasis"><figcaption>Sanremo Oasis, South Road Properties</figcaption></figure>
-   <div><h3>Cebu City</h3><p class="sub">Four 2-bedroom units, 3 to 5 minutes from SM Seaside, Il Corso and NUSTAR</p><ul class="ulist" id="cebuList"></ul></div>
+   <div><h3>Cebu City</h3><p class="sub">Four 2-bedroom units at Sanremo Oasis, 3 to 5 minutes from SM Seaside, Il Corso and NUSTAR, and a 1-bedroom at Horizon 101</p><ul class="ulist" id="cebuList"></ul></div>
   </div>
   <div class="city">
    <figure><img src="p_davao.jpg" alt="Studio living area in Davao"><figcaption>Bajada, near Abreeza Mall</figcaption></figure>
@@ -397,7 +397,7 @@ footer img{filter:brightness(0) invert(1);opacity:.85;height:34px}
   </div>
   <div class="fees">
    <div class="ftable">
-    <div class="frow"><b>Management commission</b><span>From <strong>15%</strong> of each booking's total payout. The final rate is agreed with you based on your unit.</span></div>
+    <div class="frow"><b>Management commission</b><span>Standard <strong>15%</strong> of each booking's payout, after platform fees. The final rate is agreed with you before you sign.</span></div>
     <div class="frow"><b>Cleaning fee per stay</b><span>Studio <strong>₱400</strong> · 1-bedroom <strong>₱600</strong> · 2-bedroom <strong>₱850</strong></span></div>
     <div class="frow"><b>Unit expenses</b><span>Paid by the owner: utilities, association dues, laundry, guest supplies and repairs. Each one is on your statement with its receipt.</span></div>
     <div class="frow"><b>Sign-up fee</b><span><strong>₱5,000</strong> one-time, covering the photo shoot for your listings.</span></div>
@@ -548,7 +548,7 @@ document.querySelectorAll('[data-app]').forEach(t=>t.onclick=()=>{document.query
 showApp('owner');
 
 const J=[
- ['Cozy Stay','A booking comes in','A guest books on Airbnb, Booking.com or directly with us. It goes into one bookings register that checks for double bookings and missing details.',['Guest messages and arrival instructions handled by our founder','Building ID requirements collected'],'c_dailyops'],
+ ['Cozy Stay','A booking comes in','A guest books on Airbnb, Booking.com, Agoda or directly with us. It goes into one bookings register that checks for double bookings and missing details.',['Guest messages and arrival instructions handled by our founder','Building ID requirements collected'],'c_dailyops'],
  ['Cleaner App','A cleaning task is created','The turnover appears in the Cleaner App with the date, time and guest count. Same-day turnovers are flagged first.',['Assigned to a cleaner in that city','No back-and-forth by text'],'c_turnovers'],
  ['Cleaner App','The unit is prepared','The cleaner sees what this guest needs: towels and bedding for the headcount, aircon on before arrival, balcony check.',['Late checkouts show on the task','Prep notes per unit'],'c_task'],
  ['Cleaner App','Checklist and photos','Each room is checked off and photographed. Damage is reported in the app with photos, and urgent repairs hold the next stay.',['Photos of bed, bathroom, kitchen and living area','Works even with weak signal'],'c_photos'],
@@ -572,7 +572,7 @@ go(0);
 const ST=[['Property assessment','We review the unit, its furnishing and the building rules for short-term guests, and agree on your goals and owner-use dates.'],['Onboarding','We set up your unit, fee, cleaning rates and payout schedule, and your private owner dashboard link.'],['Listing and positioning','We write the listing, choose the photos and give the unit a clear identity.'],['Pricing and availability','Nightly, weekend, weekly and monthly rates based on the market and our booking history. Your owner-use dates are blocked.'],['Reservations and guests','We answer inquiries, confirm bookings, collect required guest IDs and send arrival instructions.'],['Unit readiness','Each turnover lands in the Cleaner App with a checklist and photo requirements.'],['Support during the stay','We handle guest questions, coordinate repairs and contact you before any significant cost.'],['Checkout and turnover','Cleaners inspect, photograph any damage and restock. Damage is documented and claimed through Airbnb AirCover where it applies.'],['Reviews and reputation','We review every guest, reply to public reviews and use feedback to improve the unit.'],['Reporting and payout','Your approved Statement of Account, with every booking, fee and expense, appears in your dashboard with a PDF.']];
 document.getElementById('steps').innerHTML=ST.map((s,i)=>'<details><summary><span class="n">'+String(i+1).padStart(2,'0')+'</span>'+s[0]+'</summary><p>'+s[1]+'</p></details>').join('');
 
-const U=[['cebu','Sanremo 1104','Scandinavian Retreat, with a workspace','2-bedroom · up to 5'],['cebu','Sanremo 1111','Modern Coastal Retreat, pool-facing balcony','2-bedroom · up to 5'],['cebu','Sanremo 1112','Mid-Century Mexican Villa, pool-facing balcony','2-bedroom · up to 5'],['cebu','Sanremo 1408','Modern Urban Retreat, with a workspace','2-bedroom · up to 5'],['davao','Inspiria 1121','Earth-tone studio with balcony','Studio · up to 3'],['davao','Inspiria 1125','Boutique studio with balcony','Studio · up to 3'],['davao','Inspiria 1402','French provincial studio','Studio · up to 3'],['davao','Inspiria 1518','Studio with Samal view','Studio · up to 4'],['davao','Inspiria 1816','Mt. Apo and Samal view','1-bedroom · up to 4'],['davao','Aeon Towers 2021','Skyline view','1-bedroom · up to 4'],['davao','Aeon Towers 2617','Skyline studio','Studio · up to 3'],['davao','Mesatierra 609','Cozy studio','Studio · up to 3']];
+const U=[['cebu','Sanremo 1104','Scandinavian Retreat, with a workspace','2-bedroom · up to 5'],['cebu','Sanremo 1111','Modern Coastal Retreat, pool-facing balcony','2-bedroom · up to 5'],['cebu','Sanremo 1112','Mid-Century Mexican Villa, pool-facing balcony','2-bedroom · up to 5'],['cebu','Sanremo 1408','Modern Urban Retreat, with a workspace','2-bedroom · up to 5'],['cebu','Horizon 101 16-E','16th floor, Tower 1','1-bedroom · up to 4'],['davao','Inspiria 1121','Earth-tone studio with balcony','Studio · up to 3'],['davao','Inspiria 1125','Boutique studio with balcony','Studio · up to 3'],['davao','Inspiria 1402','French provincial studio','Studio · up to 3'],['davao','Inspiria 1518','Studio with Samal view','Studio · up to 4'],['davao','Inspiria 1816','Mt. Apo and Samal view','1-bedroom · up to 4'],['davao','Aeon Towers 2021','Skyline view','1-bedroom · up to 4'],['davao','Aeon Towers 2617','Skyline studio','Studio · up to 3'],['davao','Mesatierra 609','Cozy studio','Studio · up to 3']];
 const li=u=>'<li><b>'+u[1]+'</b><span>'+u[2]+'</span><em>'+u[3]+' guests</em></li>';
 document.getElementById('cebuList').innerHTML=U.filter(u=>u[0]==='cebu').map(li).join('');
 document.getElementById('davaoList').innerHTML=U.filter(u=>u[0]==='davao').map(li).join('');
